@@ -1,6 +1,14 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { Layout } from './Layout.jsx';
 import { EmptyState } from '../shared/components/States.jsx';
+import { FeedPage } from '../features/questions/FeedPage.jsx';
+import { AskQuestionPage } from '../features/questions/AskQuestionPage.jsx';
+import { QuestionDetailPage } from '../features/questions/QuestionDetailPage.jsx';
+import { SearchPage } from '../features/questions/SearchPage.jsx';
+import { TagsPage } from '../features/tags/TagsPage.jsx';
+import { KnowledgeGapRadarPage } from '../features/analytics/KnowledgeGapRadarPage.jsx';
+import { RecommendationsPage } from '../features/analytics/RecommendationsPage.jsx';
+import { KnowledgeGraphPage } from '../features/knowledge-graph/KnowledgeGraphPage.jsx';
 
 function ModuleSlot({ title, owner }) {
   return (
@@ -17,15 +25,15 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Navigate to="/feed" replace /> },
-      // Developer A routes (to be wired in Dev A phase)
-      { path: 'feed', element: <ModuleSlot title="Q&A Feed" owner="Developer A" /> },
-      { path: 'ask', element: <ModuleSlot title="Ask Question" owner="Developer A" /> },
-      { path: 'questions/:id', element: <ModuleSlot title="Question Details" owner="Developer A" /> },
-      { path: 'search', element: <ModuleSlot title="Search Results" owner="Developer A" /> },
-      { path: 'tags', element: <ModuleSlot title="Tags" owner="Developer A" /> },
-      { path: 'knowledge-gaps', element: <ModuleSlot title="Knowledge Gap Radar" owner="Developer A" /> },
-      { path: 'knowledge-graph', element: <ModuleSlot title="Knowledge Contribution Graph" owner="Developer A" /> },
-      { path: 'recommendations', element: <ModuleSlot title="Personalized Recommendations" owner="Developer A" /> },
+      // Developer A routes
+      { path: 'feed', element: <FeedPage /> },
+      { path: 'ask', element: <AskQuestionPage /> },
+      { path: 'questions/:id', element: <QuestionDetailPage /> },
+      { path: 'search', element: <SearchPage /> },
+      { path: 'tags', element: <TagsPage /> },
+      { path: 'knowledge-gaps', element: <KnowledgeGapRadarPage /> },
+      { path: 'knowledge-graph', element: <KnowledgeGraphPage /> },
+      { path: 'recommendations', element: <RecommendationsPage /> },
       // Developer B routes (to be wired in Dev B phase)
       { path: 'notifications', element: <ModuleSlot title="Notifications" owner="Developer B" /> },
       { path: 'leaderboard', element: <ModuleSlot title="Leaderboard" owner="Developer B" /> },

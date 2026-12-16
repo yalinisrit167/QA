@@ -1,0 +1,83 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  margin-bottom: var(--space-4);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.recItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reasonBadge {
+  align-self: flex-start;
+}
+
+.sideTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  margin-bottom: var(--space-4);
+}
+
+.contributorList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.contributorItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.contributorItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contributorName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contributorStats {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.emptyText {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,93 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.canvasCard {
+  overflow-x: auto;
+  background-color: var(--color-surface);
+}
+
+.svg {
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  display: block;
+}
+
+.colHeader {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--color-text-secondary);
+  letter-spacing: 0.06em;
+}
+
+.nodeGroup {
+  cursor: pointer;
+}
+
+.nodeLabel {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--color-text-primary);
+}
+
+.inspectorTitle {
+  font-size: 16px;
+  margin-bottom: var(--space-3);
+}
+
+.inspectorHint {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.inspectorBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.selectedTitle {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+.connectionsCount {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,114 @@
+.answerCard {
+  transition: border-color 0.15s ease;
+}
+
+.acceptedCard {
+  border-color: var(--color-success);
+  background-color: #FCFFFD;
+}
+
+.layout {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.voteCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.acceptBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  border: 1px dashed var(--color-success);
+  background: transparent;
+  color: var(--color-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.acceptBtn:hover {
+  background-color: var(--color-success-soft);
+}
+
+.bodyCol {
+  flex: 1;
+  min-width: 0;
+}
+
+.editBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.editActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.references {
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-default);
+  font-size: 13px;
+}
+
+.refLabel {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.refList {
+  margin: 0;
+  padding-left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.refLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  word-break: break-all;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-default);
+}
+
+.authorMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.authorName {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.ownerActions {
+  display: flex;
+  gap: 4px;
+}

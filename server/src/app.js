@@ -5,6 +5,11 @@ import rateLimit from 'express-rate-limit';
 import { env } from './config/env.js';
 import { sendSuccess } from './shared/apiResponse.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import questionsRoutes from './modules/questions/questions.routes.js';
+import answersRoutes from './modules/answers/answers.routes.js';
+import tagsRoutes from './modules/tags/tags.routes.js';
+import votesRoutes from './modules/votes/votes.routes.js';
+import analyticsRoutes from './modules/analytics/analytics.routes.js';
 
 export function createApp() {
   const app = express();
@@ -37,7 +42,13 @@ export function createApp() {
     });
   });
 
-  // Developer A routes will be mounted here
+  // Developer A routes
+  app.use('/api/v1/questions', questionsRoutes);
+  app.use('/api/v1', answersRoutes);
+  app.use('/api/v1/tags', tagsRoutes);
+  app.use('/api/v1', votesRoutes);
+  app.use('/api/v1', analyticsRoutes);
+
   // Developer B routes will be mounted here
 
   app.use(notFoundHandler);
