@@ -1,0 +1,30 @@
+.card {
+  background-color: var(--color-bg-page);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.hoverable {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hoverable:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.pad_none {
+  padding: 0;
+}
+
+.pad_sm {
+  padding: var(--space-3);
+}
+
+.pad_md {
+  padding: var(--space-4);
+}
+
+.pad_lg {
+  padding: var(--space-6);
+}

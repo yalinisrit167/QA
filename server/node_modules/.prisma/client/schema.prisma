@@ -1,0 +1,246 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  BANNED
+}
+
+enum NotificationType {
+  ANSWER_RECEIVED
+  ANSWER_UPVOTED
+  ANSWER_ACCEPTED
+  RECOMMENDATION
+  MODERATION
+}
+
+enum BadgeTier {
+  BRONZE
+  SILVER
+  GOLD
+}
+
+enum ReportTargetType {
+  QUESTION
+  ANSWER
+  USER
+}
+
+enum ReportStatus {
+  PENDING
+  RESOLVED
+  DISMISSED
+}
+
+enum ModerationActionType {
+  SUSPEND_USER
+  BAN_USER
+  RESTORE_USER
+  REMOVE_CONTENT
+  DISMISS_REPORT
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String
+  name         String
+  bio          String?
+  avatarUrl    String?
+  role         Role          @default(USER)
+  status       AccountStatus @default(ACTIVE)
+  reputation   Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  questions              Question[]
+  answers                Answer[]
+  votes                  Vote[]
+  notifications          Notification[]
+  followedTags           FollowedTag[]
+  reputationTransactions ReputationTransaction[]
+  badges                 UserBadge[]
+  reportsSubmitted       Report[]                @relation("Reporter")
+  moderationActions      ModerationAction[]      @relation("Moderator")
+
+  @@index([role, status])
+  @@index([reputation(sort: Desc)])
+}
+
+model Question {
+  id               String   @id @default(uuid())
+  title            String
+  content          Json
+  plainText        String
+  authorId         String
+  acceptedAnswerId String?  @unique
+  viewCount        Int      @default(0)
+  isRemoved        Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  author  User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  answers Answer[]
+  tags    QuestionTag[]
+
+  @@index([authorId])
+  @@index([createdAt(sort: Desc)])
+  @@index([isRemoved])
+}
+
+model Answer {
+  id         String   @id @default(uuid())
+  questionId String
+  authorId   String
+  content    Json
+  plainText  String
+  isAccepted Boolean  @default(false)
+  voteScore  Int      @default(0)
+  references String[] @default([])
+  isRemoved  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  author   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  votes    Vote[]
+
+  @@index([questionId])
+  @@index([authorId])
+  @@index([voteScore(sort: Desc)])
+}
+
+model Tag {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  questions QuestionTag[]
+  followers FollowedTag[]
+
+  @@index([name])
+}
+
+model QuestionTag {
+  questionId String
+  tagId      String
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  tag      Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([questionId, tagId])
+  @@index([tagId])
+}
+
+model Vote {
+  id        String   @id @default(uuid())
+  answerId  String
+  userId    String
+  value     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  answer Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([answerId, userId])
+  @@index([userId])
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  message   String
+  link      String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt(sort: Desc)])
+}
+
+model FollowedTag {
+  userId    String
+  tagId     String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([userId, tagId])
+}
+
+model ReputationTransaction {
+  id         String   @id @default(uuid())
+  userId     String
+  points     Int
+  reason     String
+  sourceType String
+  sourceId   String
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sourceType, sourceId])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model UserBadge {
+  id        String    @id @default(uuid())
+  userId    String
+  name      String
+  topic     String?
+  tier      BadgeTier @default(BRONZE)
+  awardedAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model Report {
+  id         String           @id @default(uuid())
+  reporterId String
+  targetType ReportTargetType
+  targetId   String
+  reason     String
+  status     ReportStatus     @default(PENDING)
+  createdAt  DateTime         @default(now())
+  resolvedAt DateTime?
+
+  reporter User @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt(sort: Desc)])
+}
+
+model ModerationAction {
+  id           String               @id @default(uuid())
+  adminId      String
+  targetUserId String?
+  targetType   ReportTargetType?
+  targetId     String?
+  action       ModerationActionType
+  reason       String
+  createdAt    DateTime             @default(now())
+
+  admin User @relation("Moderator", fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt(sort: Desc)])
+}

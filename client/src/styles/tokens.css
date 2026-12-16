@@ -1,0 +1,94 @@
+:root {
+  /* Primary Brand - Odoo-inspired purple/plum */
+  --color-primary: #714B67;
+  --color-primary-hover: #5F3D56;
+  --color-primary-light: #F3E9F1;
+  --color-primary-dark: #374151;
+
+  /* Secondary */
+  --color-secondary: #6C757D;
+  --color-secondary-light: #F8F9FA;
+  --color-secondary-dark: #374151;
+
+  /* Status & Feedback */
+  --color-success: #28A745;
+  --color-success-bg: #DCFCE7;
+  --color-success-soft: #F0FDF4;
+  --color-success-text: #166534;
+
+  --color-warning: #F59E0B;
+  --color-warning-bg: #FEF3C7;
+  --color-warning-soft: #FFFBEB;
+  --color-warning-text: #92400E;
+
+  --color-danger: #DC3545;
+  --color-danger-bg: #FEE2E2;
+  --color-danger-soft: #FEF2F2;
+  --color-danger-text: #991B1B;
+
+  --color-info: #17A2B8;
+  --color-info-bg: #E0F2FE;
+  --color-info-soft: #F0F9FF;
+  --color-info-text: #075985;
+
+  /* Surfaces */
+  --color-bg-page: #FFFFFF;
+  --color-surface: #F8F9FA;
+  --color-bg-muted: #F1F3F5;
+  --color-sidebar: #1E293B;
+  --color-sidebar-hover: #334155;
+
+  /* Text */
+  --color-text-primary: #212529;
+  --color-text-secondary: #6C757D;
+  --color-text-muted: #ADB5BD;
+  --color-text-inverse: #FFFFFF;
+
+  /* Data Visualization */
+  --color-chart-blue: #3B82F6;
+  --color-chart-green: #22C55E;
+  --color-chart-orange: #F97316;
+  --color-chart-purple: #8B5CF6;
+  --color-chart-pink: #EC4899;
+
+  /* Borders */
+  --border-default: #E5E7EB;
+  --border-hover: #D1D5DB;
+  --border-focus: #714B67;
+  --border-danger: #DC3545;
+
+  /* Shadows */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-default: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-default: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-heading: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-ui: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-metric: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing (8px rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --topbar-height: 64px;
+}

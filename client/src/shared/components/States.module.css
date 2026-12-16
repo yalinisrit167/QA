@@ -1,0 +1,72 @@
+.stateBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+}
+
+.errorBox {
+  background-color: var(--color-danger-soft);
+  border-color: var(--color-danger);
+}
+
+.iconWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-3);
+}
+
+.errorIconWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  font-size: 17px;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.description {
+  font-size: 14px;
+  max-width: 420px;
+  margin-bottom: 0;
+}
+
+.message {
+  font-size: 14px;
+  margin: var(--space-2) 0 0;
+}
+
+.action {
+  margin-top: var(--space-4);
+}
+
+.spin {
+  color: var(--color-primary);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
